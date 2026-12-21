@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chennai Rice Industries — Smart Customer Enquiry & Lead Manager</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --primary-hover: #166534;
+      --primary-soft: #dcfce7;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --border: #dde5e0;
+      --text: #18231c;
+      --muted: #5a6b60;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow: 0 2px 10px rgba(20, 83, 45, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { font-size: 0.85rem; color: #d1fae5; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .pill-dot.error { background: #f87171; }
+
+    .pill-link {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: background 0.15s;
+    }
+
+    .pill-link:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .container {
+      max-width: 1240px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+
+    .kpi-card { padding: 16px; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-value { font-size: 1.7rem; font-weight: 700; color: var(--primary); margin-top: 4px; }
+
+    .source-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .source-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+    }
+
+    .source-meta strong { display: block; font-size: 0.95rem; }
+    .source-meta span { font-size: 0.82rem; color: var(--muted); }
+    .source-count { font-size: 1.35rem; font-weight: 700; color: var(--text); }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #86efac;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #eaf0ec; color: var(--text); }
+    .btn-secondary:hover { background: #dce5df; }
+    .btn-ai { background: var(--primary-soft); color: var(--primary); padding: 6px 10px; font-size: 0.8rem; }
+    .btn-ai:hover { background: #bbf7d0; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); padding: 6px 10px; font-size: 0.8rem; }
+    .btn-danger:hover { background: #fecaca; }
+
+    .form-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filters-bar input { flex: 1 1 240px; }
+    .filters-bar select { flex: 0 1 170px; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th, td { padding: 11px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.88rem; }
+    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); background: #f8faf9; }
+
+    .customer-name { font-weight: 700; color: var(--text); }
+    .subtext { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-website { background: #dbeafe; color: #1e40af; }
+    .badge-whatsapp { background: #dcfce7; color: #166534; }
+    .badge-meta { background: #f3e8ff; color: #6b21a8; }
+
+    .status-select { min-width: 122px; padding: 6px 8px; font-size: 0.82rem; font-weight: 600; }
+
+    .actions-cell { display: flex; gap: 6px; flex-wrap: nowrap; }
+
+    .empty-state { text-align: center; padding: 32px 16px; color: var(--muted); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      max-width: 380px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { background: #14532d; }
+    .toast.error { background: #991b1b; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 18, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 { font-size: 1.08rem; color: var(--primary); }
+    .modal-header p { font-size: 0.84rem; color: var(--muted); }
+
+    .modal-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    .generator-badge {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #eaf0ec;
+      color: var(--primary);
+    }
+
+    .modal textarea { min-height: 120px; resize: vertical; }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .source-strip, .form-grid, .modal-controls { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Smart Customer Enquiry &amp; Lead Management System</h1>
+        <p>Chennai Rice Industries · Sales &amp; Wholesale Pipeline</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill" id="healthPill">
+          <span class="pill-dot" id="healthDot"></span>
+          <span id="healthText">Checking status…</span>
+        </span>
+        <a class="pill pill-link" href="/docs" target="_blank" rel="noopener">API Docs</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Analytics KPI Row -->
+    <section class="kpi-grid" aria-label="Lead Analytics">
+      <div class="card kpi-card">
+        <div class="kpi-label">Total Enquiries</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">New Leads</div>
+        <div class="kpi-value" id="kpiNew">0</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Contacted</div>
+        <div class="kpi-value" id="kpiContacted">0</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Converted Leads</div>
+        <div class="kpi-value" id="kpiConverted">0</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Lost</div>
+        <div class="kpi-value" id="kpiLost">0</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Conversion Rate</div>
+        <div class="kpi-value" id="kpiRate">0.0%</div>
+      </div>
+    </section>
+
+    <!-- Source Breakdown Strip -->
+    <section class="source-strip" id="sourceStrip" aria-label="Leads by Channel"></section>
+
+    <!-- Add Customer Enquiry Form -->
+    <section class="card">
+      <h2 class="section-title">Add Customer Enquiry</h2>
+      <form id="enquiryForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="customerName">Customer / Business Name *</label>
+            <input id="customerName" name="customer_name" type="text" required minlength="2" maxlength="120" placeholder="e.g. Sri Murugan Stores" />
+          </div>
+          <div class="form-group">
+            <label for="phone">10-Digit Phone *</label>
+            <input id="phone" name="phone" type="tel" required pattern="\d{10}" maxlength="10" placeholder="e.g. 9840123456" />
+          </div>
+          <div class="form-group">
+            <label for="location">Location *</label>
+            <input id="location" name="location" type="text" required minlength="2" maxlength="120" placeholder="e.g. Velachery, Chennai" />
+          </div>
+          <div class="form-group">
+            <label for="riceProduct">Required Rice Product *</label>
+            <input id="riceProduct" name="rice_product" type="text" list="ricePresets" required minlength="2" maxlength="120" placeholder="Select or type product" />
+            <datalist id="ricePresets">
+              <option value="Special Idly Rice (26 kg)"></option>
+              <option value="Kitchidi Ponni (10 kg)"></option>
+              <option value="Special Rajabhogam (5 kg)"></option>
+              <option value="Nayara Super Aged (26 kg)"></option>
+              <option value="Sona Masoori (25 kg)"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="source">Enquiry Source *</label>
+            <select id="source" name="source" required>
+              <option value="Website">Website</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Meta Ads">Meta Ads</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="notes">Notes (Optional)</label>
+            <input id="notes" name="notes" type="text" maxlength="500" placeholder="Quantity, sample request, callback time…" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Save Enquiry</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Enquiries Table -->
+    <section class="card">
+      <h2 class="section-title">Customer Enquiries (<span id="tableCount">0</span>)</h2>
+      <div class="filters-bar">
+        <input id="searchInput" type="search" placeholder="Search by customer, phone, location, or rice product…" />
+        <select id="filterSource" aria-label="Filter by source">
+          <option value="">All Sources</option>
+          <option value="Website">Website</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Meta Ads">Meta Ads</option>
+        </select>
+        <select id="filterStatus" aria-label="Filter by status">
+          <option value="">All Statuses</option>
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="Converted">Converted</option>
+          <option value="Lost">Lost</option>
+        </select>
+        <button type="button" class="btn btn-secondary" id="clearFiltersBtn">Clear</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Location</th>
+              <th>Rice Product</th>
+              <th>Source</th>
+              <th>Lead Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="enquiriesBody">
+            <tr><td colspan="6" class="empty-state">Loading enquiries…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- AI Follow-Up Modal -->
+  <div class="modal-backdrop" id="followupModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">AI WhatsApp Follow-Up</h3>
+          <p id="modalSubtitle"></p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="closeModalBtn" aria-label="Close modal">Close</button>
+      </div>
+
+      <div class="modal-controls">
+        <div class="form-group">
+          <label for="toneSelect">Tone</label>
+          <select id="toneSelect">
+            <option value="Friendly">Friendly</option>
+            <option value="Professional">Professional</option>
+            <option value="Short WhatsApp">Short WhatsApp</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="languageSelect">Language</label>
+          <select id="languageSelect">
+            <option value="English">English</option>
+            <option value="Tamil">Tamil</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" id="regenerateBtn">Regenerate</button>
+      </div>
+
+      <span class="generator-badge" id="generatorBadge">Ready</span>
+      <textarea id="followupTextarea" aria-label="Editable follow-up message"></textarea>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="copyMessageBtn">Copy Message</button>
+        <a class="btn btn-primary" id="whatsappLink" href="#" target="_blank" rel="noopener">Open in WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STATUS_OPTIONS = ["New", "Contacted", "Converted", "Lost"];
+    let searchTimer = null;
+    let activeEnquiry = null;
+    let toastTimer = null;
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message, type = "success") {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.className = `toast ${type} show`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    async function extractError(response) {
+      try {
+        const data = await response.json();
+        if (Array.isArray(data.detail)) {
+          return data.detail
+            .map((err) => {
+              const field = Array.isArray(err.loc) ? err.loc[err.loc.length - 1] : "field";
+              return `${field}: ${err.msg}`;
+            })
+            .join(" | ");
+        }
+        return data.detail || `Request failed (${response.status})`;
+      } catch {
+        return `Request failed (${response.status})`;
+      }
+    }
+
+    async function loadHealth() {
+      const dot = document.getElementById("healthDot");
+      const text = document.getElementById("healthText");
+      try {
+        const res = await fetch("/health");
+        if (!res.ok) throw new Error("Unhealthy");
+        const data = await res.json();
+        const aiLabel = data.ai_mode === "gemini" ? "Gemini AI" : "AI Fallback";
+        dot.classList.remove("error");
+        text.textContent = `DB Connected · ${aiLabel}`;
+      } catch {
+        dot.classList.add("error");
+        text.textContent = "DB Disconnected";
+      }
+    }
+
+    async function loadAnalytics() {
+      try {
+        const res = await fetch("/api/v1/analytics");
+        if (!res.ok) throw new Error(await extractError(res));
+        const data = await res.json();
+
+        document.getElementById("kpiTotal").textContent = data.total_enquiries;
+        document.getElementById("kpiNew").textContent = data.new_leads;
+        document.getElementById("kpiContacted").textContent = data.contacted_leads;
+        document.getElementById("kpiConverted").textContent = data.converted_leads;
+        document.getElementById("kpiLost").textContent = data.lost_leads;
+        document.getElementById("kpiRate").textContent = `${Number(data.conversion_rate_pct).toFixed(1)}%`;
+
+        const strip = document.getElementById("sourceStrip");
+        strip.innerHTML = data.by_source
+          .map(
+            (item) => `
+              <div class="card source-card">
+                <div class="source-meta">
+                  <strong>${escapeHtml(item.source)}</strong>
+                  <span>${item.converted} converted</span>
+                </div>
+                <div class="source-count">${item.total}</div>
+              </div>
+            `
+          )
+          .join("");
+      } catch (err) {
+        showToast(err.message || "Failed to load analytics", "error");
+      }
+    }
+
+    function sourceBadgeClass(source) {
+      if (source === "Website") return "badge-website";
+      if (source === "WhatsApp") return "badge-whatsapp";
+      return "badge-meta";
+    }
+
+    async function loadEnquiries() {
+      const search = document.getElementById("searchInput").value.trim();
+      const source = document.getElementById("filterSource").value;
+      const status = document.getElementById("filterStatus").value;
+
+      const params = new URLSearchParams();
+      if (search) params.set("search", search);
+      if (source) params.set("source", source);
+      if (status) params.set("status", status);
+
+      const queryString = params.toString();
+      const url = `/api/v1/enquiries${queryString ? `?${queryString}` : ""}`;
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(await extractError(res));
+        const data = await res.json();
+
+        document.getElementById("tableCount").textContent = data.count;
+        const tbody = document.getElementById("enquiriesBody");
+
+        if (!data.items.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No enquiries match your current filters.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = "";
+        data.items.forEach((item) => {
+          const tr = document.createElement("tr");
+
+          const optionsHtml = STATUS_OPTIONS.map(
+            (st) => `<option value="${escapeHtml(st)}" ${item.status === st ? "selected" : ""}>${escapeHtml(st)}</option>`
+          ).join("");
+
+          tr.innerHTML = `
+            <td>
+              <div class="customer-name">${escapeHtml(item.customer_name)}</div>
+              <div class="subtext">${escapeHtml(item.phone)}</div>
+            </td>
+            <td>${escapeHtml(item.location)}</td>
+            <td>
+              <div>${escapeHtml(item.rice_product)}</div>
+              ${item.notes ? `<div class="subtext">${escapeHtml(item.notes)}</div>` : ""}
+            </td>
+            <td><span class="badge ${sourceBadgeClass(item.source)}">${escapeHtml(item.source)}</span></td>
+            <td>
+              <select class="status-select" aria-label="Lead status for ${escapeHtml(item.customer_name)}">
+                ${optionsHtml}
+              </select>
+            </td>
+            <td>
+              <div class="actions-cell">
+                <button type="button" class="btn btn-ai js-followup">AI Follow-Up</button>
+                <button type="button" class="btn btn-danger js-delete">Delete</button>
+              </div>
+            </td>
+          `;
+
+          tr.querySelector(".status-select").addEventListener("change", (e) => {
+            updateStatus(item.id, e.target.value);
+          });
+
+          tr.querySelector(".js-followup").addEventListener("click", () => {
+            openFollowUpModal(item);
+          });
+
+          tr.querySelector(".js-delete").addEventListener("click", () => {
+            deleteEnquiry(item);
+          });
+
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        showToast(err.message || "Failed to load enquiries", "error");
+      }
+    }
+
+    async function updateStatus(id, newStatus) {
+      try {
+        const res = await fetch(`/api/v1/enquiries/${id}/status`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: newStatus }),
+        });
+        if (!res.ok) throw new Error(await extractError(res));
+        showToast(`Status updated to ${newStatus}`);
+        await loadAnalytics();
+      } catch (err) {
+        showToast(err.message || "Failed to update status", "error");
+        await loadEnquiries();
+      }
+    }
+
+    async function deleteEnquiry(item) {
+      if (!confirm(`Delete enquiry for "${item.customer_name}"?`)) return;
+      try {
+        const res = await fetch(`/api/v1/enquiries/${item.id}`, { method: "DELETE" });
+        if (!res.ok) throw new Error(await extractError(res));
+        showToast("Enquiry deleted");
+        await Promise.all([loadEnquiries(), loadAnalytics()]);
+      } catch (err) {
+        showToast(err.message || "Failed to delete enquiry", "error");
+      }
+    }
+
+    document.getElementById("enquiryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+
+      const payload = {
+        customer_name: document.getElementById("customerName").value,
+        phone: document.getElementById("phone").value,
+        location: document.getElementById("location").value,
+        rice_product: document.getElementById("riceProduct").value,
+        source: document.getElementById("source").value,
+        notes: document.getElementById("notes").value,
+      };
+
+      try {
+        const res = await fetch("/api/v1/enquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(await extractError(res));
+
+        e.target.reset();
+        showToast("Customer enquiry saved successfully!");
+        await Promise.all([loadEnquiries(), loadAnalytics()]);
+      } catch (err) {
+        showToast(err.message || "Could not save enquiry", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(loadEnquiries, 280);
+    });
+
+    document.getElementById("filterSource").addEventListener("change", loadEnquiries);
+    document.getElementById("filterStatus").addEventListener("change", loadEnquiries);
+
+    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("filterSource").value = "";
+      document.getElementById("filterStatus").value = "";
+      loadEnquiries();
+    });
+
+    // AI Follow-Up Modal
+    function updateWhatsAppLink() {
+      if (!activeEnquiry) return;
+      const msg = document.getElementById("followupTextarea").value;
+      const link = document.getElementById("whatsappLink");
+      link.href = `https://wa.me/91${encodeURIComponent(activeEnquiry.phone)}?text=${encodeURIComponent(msg)}`;
+    }
+
+    async function fetchFollowUp() {
+      if (!activeEnquiry) return;
+      const tone = document.getElementById("toneSelect").value;
+      const language = document.getElementById("languageSelect").value;
+      const badge = document.getElementById("generatorBadge");
+      const textarea = document.getElementById("followupTextarea");
+      const regenBtn = document.getElementById("regenerateBtn");
+
+      regenBtn.disabled = true;
+      badge.textContent = "Generating…";
+
+      try {
+        const res = await fetch(`/api/v1/enquiries/${activeEnquiry.id}/followup`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tone, language }),
+        });
+        if (!res.ok) throw new Error(await extractError(res));
+        const data = await res.json();
+
+        textarea.value = data.message;
+        badge.textContent =
+          data.generator === "gemini"
+            ? `Generated by Gemini AI (${data.model})`
+            : "Generated by Local Fallback Template";
+        updateWhatsAppLink();
+      } catch (err) {
+        badge.textContent = "Generation failed";
+        showToast(err.message || "Failed to generate follow-up", "error");
+      } finally {
+        regenBtn.disabled = false;
+      }
+    }
+
+    function openFollowUpModal(item) {
+      activeEnquiry = item;
+      document.getElementById("modalSubtitle").textContent =
+        `${item.customer_name} · ${item.rice_product} · ${item.location}`;
+      document.getElementById("followupTextarea").value = "";
+      document.getElementById("followupModal").classList.add("open");
+      fetchFollowUp();
+    }
+
+    function closeFollowUpModal() {
+      document.getElementById("followupModal").classList.remove("open");
+      activeEnquiry = null;
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeFollowUpModal);
+    document.getElementById("followupModal").addEventListener("click", (e) => {
+      if (e.target.id === "followupModal") closeFollowUpModal();
+    });
+    document.getElementById("regenerateBtn").addEventListener("click", fetchFollowUp);
+    document.getElementById("toneSelect").addEventListener("change", fetchFollowUp);
+    document.getElementById("languageSelect").addEventListener("change", fetchFollowUp);
+    document.getElementById("followupTextarea").addEventListener("input", updateWhatsAppLink);
+
+    document.getElementById("copyMessageBtn").addEventListener("click", async () => {
+      const text = document.getElementById("followupTextarea").value;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Message copied to clipboard");
+      } catch {
+        showToast("Could not copy message", "error");
+      }
+    });
+
+    // Initial load
+    loadHealth();
+    loadAnalytics();
+    loadEnquiries();
+  </script>
+</body>
+</html>
